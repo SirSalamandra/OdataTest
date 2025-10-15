@@ -36,17 +36,15 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-//// Use controllers for OData to handle routing
+//// How to add OData to controllers
 //app.UseRouting();
 //app.UseEndpoints(endpoints =>
 //{
 //    endpoints.MapControllers();
 //});
 
-
 // --- Register your endpoints here ---
 app.MapProductRoutes();
-app.MapProductODataRoutes();
 // ------------------------------------
 
 app.Run();

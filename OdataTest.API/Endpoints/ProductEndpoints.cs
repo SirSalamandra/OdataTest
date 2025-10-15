@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.OData.Query;
+using Microsoft.EntityFrameworkCore;
 using OdataTest.Data;
 using OdataTest.Data.Entities;
 
@@ -7,6 +8,21 @@ namespace OdataTest.API.Endpoints
     public static class ProductEndpoints
     {
         public static void MapProductRoutes(this IEndpointRouteBuilder app)
+        {
+            var group = app.MapGroup("/products");
+
+            group
+                .MapGet("/", (ODataQueryOptions<Product> options, AppDbContext db) =>
+                {
+                    // The magic happens here: apply the OData query to your IQueryable
+                    return Results.Ok(options.ApplyTo(db.Products));
+                })
+                .WithName("GetProducts")
+                .WithOpenApi();
+        }
+
+        // Forma original de definir os endpoints
+        public static void MapProductRoutesOG(this IEndpointRouteBuilder app)
         {
             var group = app.MapGroup("/products");
 

@@ -15,7 +15,9 @@ public class ProductsController : ODataController
         _db = db;
     }
 
+    // Precisa adicionar a notation [EnableQuery] para habilitar as opções de consulta do OData
     [EnableQuery]
+    // Consultas deve retornar IQueryable o OData poder aplicar os filtros corretamente
     public ActionResult<IQueryable<Product>> Get()
     {
         return Ok(_db.Products);
